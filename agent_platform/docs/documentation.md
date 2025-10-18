@@ -4,11 +4,12 @@
 1. [Core Concepts](#core-concepts)
 2. [Agent Framework](#agent-framework)
 3. [Marketplace System](#marketplace-system)
-4. [Gamification Features](#gamification-features)
-5. [Developer Tools](#developer-tools)
-6. [API Reference](#api-reference)
-7. [User Guides](#user-guides)
-8. [Usage Examples](#usage-examples)
+4. [Adaptive Learning Suite](#adaptive-learning-suite)
+5. [Gamification Features](#gamification-features)
+6. [Developer Tools](#developer-tools)
+7. [API Reference](#api-reference)
+8. [User Guides](#user-guides)
+9. [Usage Examples](#usage-examples)
 
 ## User Guides
 
@@ -66,6 +67,30 @@
 - Advanced filters
 - Rating system
 - Recommendation engine
+
+## Adaptive Learning Suite
+
+See [Adaptive Learning Lesson Orchestration](adaptive_learning.md) for the full product specification.
+
+### Multimodal Content Flow
+- Teacher Planner Agent drafts text-first lesson scaffolds via Nano Banana.
+- Veo 3 generates companion illustrations, explainer clips, and adaptive recap videos.
+- Generated assets are tagged with accessibility and reading-level metadata for downstream student agents.
+
+### Teacher Experience
+- Structured lesson editor with inline AI suggestions and rapid differentiation controls.
+- Single-click publishing creates a canonical lesson plus individualized agent profiles per student.
+- Dashboard surfaces per-student mastery, engagement, and agent-suggested adjustments.
+
+### Student Experience
+- Companion agents run onboarding surveys, monitor comprehension, and adapt pacing in real time.
+- Agents dynamically request alternative explanations or new media assets when confusion signals appear.
+- Each session ends with a multimodal recap and student-authored feedback that feeds the next iteration.
+
+### Feedback Loop
+- Aggregator agent summarizes classroom trends and escalates blockers to the teacher.
+- Teachers approve or override recommended adjustments; overrides retrain agent heuristics.
+- Marketplace-ready lesson bundles capture successful adaptations for reuse across classrooms.
 
 ## Gamification Features
 

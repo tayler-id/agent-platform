@@ -90,6 +90,18 @@ uvicorn agent_platform.main:app --reload
 python -m agent_platform.tests.test_api
 ```
 
+### Adaptive learning demo
+
+To quickly inspect the adaptive lesson orchestration without running the full
+API stack, execute the bundled script:
+
+```bash
+python -m agent_platform.scripts.run_adaptive_demo
+```
+
+Use `--help` to learn how to provide your own lesson configuration, student
+profiles, or classroom feedback traces in JSON format.
+
 ### API Documentation
 
 Once the server is running, visit:
