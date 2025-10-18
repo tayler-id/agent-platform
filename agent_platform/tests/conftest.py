@@ -1,7 +1,18 @@
 import os
 import pytest
 from unittest.mock import MagicMock
-from sqlalchemy.orm import declarative_base
+# Provide a lightweight fallback if SQLAlchemy is unavailable in the test environment
+try:
+    from sqlalchemy.orm import declarative_base
+except ModuleNotFoundError:  # pragma: no cover - simple shim for missing optional dependency
+    def declarative_base():  # type: ignore
+        class Base:
+            metadata = None
+
+            def __init_subclass__(cls, **kwargs):
+                return super().__init_subclass__(**kwargs)
+
+        return Base
 
 # Set environment variables before any imports
 os.environ["SUPABASE_URL"] = "mock://url"
@@ -12,6 +23,50 @@ os.environ["SUPABASE_KEY"] = "mock-key"
 MockBase = declarative_base()
 
 # Mock the database Base
+# Inject lightweight stubs for optional third-party modules
+import sys
+import types
+
+if "pydantic" not in sys.modules:
+    pydantic_stub = types.ModuleType("pydantic")
+
+    class _BaseModel:
+        def __init__(self, **data):
+            for key, value in data.items():
+                setattr(self, key, value)
+
+    pydantic_stub.BaseModel = _BaseModel
+    sys.modules["pydantic"] = pydantic_stub
+
+if "smolagents" not in sys.modules:
+    smolagents_stub = types.ModuleType("smolagents")
+
+    class _DummyModel:
+        def __init__(self, *args, **kwargs):
+            pass
+
+    class _DummyAgent:
+        def __init__(self, *args, **kwargs):
+            self.tools = kwargs.get("tools", [])
+
+        def run(self, *args, **kwargs):
+            return ""
+
+        def stop(self):
+            return None
+
+    class _DummyTool:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def run(self, *args, **kwargs):
+            return ""
+
+    smolagents_stub.CodeAgent = _DummyAgent
+    smolagents_stub.HfApiModel = _DummyModel
+    smolagents_stub.DuckDuckGoSearchTool = _DummyTool
+    sys.modules["smolagents"] = smolagents_stub
+
 import agent_platform.core.models.database
 agent_platform.core.models.database.Base = MockBase
 

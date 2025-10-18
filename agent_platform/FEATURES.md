@@ -53,6 +53,20 @@
   - Metadata customization
   - Configuration validation
 
+### 5. Adaptive Learning Suite
+- **Teacher Planner Agent**
+  - Rapid drafting through Nano Banana prompts
+  - Differentiation controls for multiple learner personas
+  - Inline requests for Veo 3 visuals and videos
+- **Student Companion Agents**
+  - Real-time comprehension tracking and pacing adjustments
+  - Automated media requests (Nano Banana text variants, Veo 3 clips)
+  - Multimodal session summaries and feedback capture
+- **Feedback Aggregator Agent**
+  - Consolidates student insights and blockers
+  - Recommends lesson adjustments for teacher review
+  - Publishes successful templates to the marketplace
+
 ## Technical Architecture
 
 ### 1. Core Components

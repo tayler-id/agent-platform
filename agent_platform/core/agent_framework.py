@@ -40,7 +40,11 @@ class AgentFramework:
         """Register a new tool with the framework"""
         if tool.config.name in self.available_tools:
             raise ValueError(f"Tool {tool.config.name} already registered")
-            
+
+        # Ensure tools expose a runnable instance for smolagents integration
+        if not hasattr(tool, "tool_instance"):
+            tool.tool_instance = tool
+
         self.available_tools[tool.config.name] = tool
         log_agent_activity("framework", "tool_registered", {
             "tool_name": tool.config.name,
